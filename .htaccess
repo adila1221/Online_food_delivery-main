@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# Keep repository, configuration, SQL source, and local deployment artifacts
+# from being served as downloadable files on Apache hosts.
+<FilesMatch "^(\.env(\..*)?|\.gitignore|\.htaccess|private_config\.php|app_config\.php|Database|prompt_tracker\.md|DEPLOYMENT\.md|README\.md|.*\.(sql|log|bak|old|ini))$">
+    Require all denied
+</FilesMatch>
+

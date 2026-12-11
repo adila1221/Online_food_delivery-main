@@ -1,0 +1,4 @@
+# Images are public static content; PHP files here must never execute.
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
